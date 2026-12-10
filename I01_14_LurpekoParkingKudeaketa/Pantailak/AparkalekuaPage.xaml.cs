@@ -35,32 +35,66 @@ public partial class AparkalekuaPage : ContentPage
     {
         base.OnSizeAllocated(width, height);
 
-        bool estua = width < 850 || DeviceInfo.Current.Idiom == DeviceIdiom.Phone;
-        if (_diseinuEstua == estua)
-        {
+        if (width <= 0 || height <= 0)
             return;
-        }
+
+        // Gailu mota eta pantailaren zabalera egiaztatu
+        bool estua = width < 850 ||
+                     DeviceInfo.Current.Idiom == DeviceIdiom.Phone;
+
+        if (_diseinuEstua == estua)
+            return;
 
         _diseinuEstua = estua;
+
         DiseinuNagusia.Padding = new Thickness(estua ? 10 : 18);
         Izenburua.FontSize = estua ? 21 : 25;
 
+        // Iragazkiak lerro berean kokatu
         Grid.SetRow(SolairuIragazkiaMultzoa, 0);
-        Grid.SetRow(EgoeraIragazkiaMultzoa, estua ? 1 : 0);
-        Grid.SetRow(MotaIragazkiaMultzoa, estua ? 2 : 0);
-        Grid.SetColumn(SolairuIragazkiaMultzoa, 0);
-        Grid.SetColumn(EgoeraIragazkiaMultzoa, estua ? 0 : 1);
-        Grid.SetColumn(MotaIragazkiaMultzoa, estua ? 0 : 2);
-        Grid.SetColumnSpan(SolairuIragazkiaMultzoa, estua ? 3 : 1);
-        Grid.SetColumnSpan(EgoeraIragazkiaMultzoa, estua ? 3 : 1);
-        Grid.SetColumnSpan(MotaIragazkiaMultzoa, estua ? 3 : 1);
+        Grid.SetRow(EgoeraIragazkiaMultzoa, 0);
+        Grid.SetRow(MotaIragazkiaMultzoa, 0);
 
-        Grid.SetRow(PlazaZerrendaPanela, 0);
-        Grid.SetColumn(PlazaZerrendaPanela, 0);
-        Grid.SetColumnSpan(PlazaZerrendaPanela, estua ? 2 : 1);
-        Grid.SetRow(PlazaXehetasunPanela, estua ? 1 : 0);
-        Grid.SetColumn(PlazaXehetasunPanela, estua ? 0 : 1);
-        Grid.SetColumnSpan(PlazaXehetasunPanela, estua ? 2 : 1);
+        Grid.SetColumn(SolairuIragazkiaMultzoa, 0);
+        Grid.SetColumn(EgoeraIragazkiaMultzoa, 1);
+        Grid.SetColumn(MotaIragazkiaMultzoa, 2);
+
+        Grid.SetColumnSpan(SolairuIragazkiaMultzoa, 1);
+        Grid.SetColumnSpan(EgoeraIragazkiaMultzoa, 1);
+        Grid.SetColumnSpan(MotaIragazkiaMultzoa, 1);
+
+        if (estua)
+        {
+            EmaitzaSarea.ColumnDefinitions =
+                new ColumnDefinitionCollection
+                {
+                new ColumnDefinition { Width = GridLength.Star }
+                };
+
+            Grid.SetRow(PlazaZerrendaPanela, 0);
+            Grid.SetColumn(PlazaZerrendaPanela, 0);
+
+            Grid.SetRow(PlazaXehetasunPanela, 1);
+            Grid.SetColumn(PlazaXehetasunPanela, 0);
+        }
+        else
+        {
+            EmaitzaSarea.ColumnDefinitions =
+                new ColumnDefinitionCollection
+                {
+                new ColumnDefinition { Width = new GridLength(1.5, GridUnitType.Star) },
+                new ColumnDefinition { Width = GridLength.Star }
+                };
+
+            Grid.SetRow(PlazaZerrendaPanela, 0);
+            Grid.SetColumn(PlazaZerrendaPanela, 0);
+
+            Grid.SetRow(PlazaXehetasunPanela, 0);
+            Grid.SetColumn(PlazaXehetasunPanela, 1);
+        }
+
+        Grid.SetColumnSpan(PlazaZerrendaPanela, 1);
+        Grid.SetColumnSpan(PlazaXehetasunPanela, 1);
     }
 
     /// <summary>
