@@ -1,0 +1,11 @@
+I01_14 - Lurpeko Parking Kudeaketa
+Visual Studio Community (Windows): ireki I01_14_LurpekoParkingKudeaketa.slnx,
+hautatu Android eta exekutatu aplikazioa.
+
+SQLite: aplikazioak parking.db3 sortzen du FileSystem.AppDataDirectory-n.
+Lehen abioan DatuBiltegia.cs-k 7 bezero, 8 ibilgailu, 12 plaza
+eta aparkatze-historiala sortzen ditu. Ez da SQL fitxategirik eskuz inportatu behar.
+Datuak/parking_erreferentzia.db3: Pixel_Tablet probetako SQLite-ren kopia
+erreferentziala; EZ da automatikoki kargatzen.
+Matrikula libreko probak: 3456MNP, 6789RST, 2345VWX, 7890BCD.
+Argazkiak eta proba logak ez dira entregaren parte.
