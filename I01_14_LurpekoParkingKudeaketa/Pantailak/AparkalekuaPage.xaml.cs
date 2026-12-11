@@ -270,6 +270,9 @@ public partial class AparkalekuaPage : ContentPage
     {
         _hautatutakoPlaza = plaza;
 
+        // Plaza hautatuta badago, xehetasunak erakutsi.
+        PlazaXehetasunPanela.IsVisible = plaza is not null;
+
         if (plaza is null)
         {
             PlazaXehetasunak.Text = AppResources.SelectSpace;

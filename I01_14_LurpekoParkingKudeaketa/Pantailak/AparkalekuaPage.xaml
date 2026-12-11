@@ -100,7 +100,7 @@
             <!-- Hautatutako plazaren fitxa eta okupatzen duen ibilgailua. -->
             <Border x:Name="PlazaXehetasunPanela" Grid.Row="0" Grid.Column="1"
                     Padding="16" BackgroundColor="White" Stroke="#DCE4EC"
-                    StrokeShape="RoundRectangle 12" VerticalOptions="Fill">
+                    StrokeShape="RoundRectangle 12" VerticalOptions="Fill" IsVisible="False">
                 <VerticalStackLayout Spacing="12">
                     <Label Text="{x:Static testuak:AppResources.SpaceDetailsTitle}"
                            FontSize="18" FontAttributes="Bold" TextColor="#15263C" />

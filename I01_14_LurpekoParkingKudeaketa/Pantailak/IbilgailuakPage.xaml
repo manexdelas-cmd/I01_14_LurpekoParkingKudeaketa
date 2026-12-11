@@ -65,7 +65,7 @@
         <!-- Ibilgailuaren fitxa eta historikoa tabletetan alboz albo agertzen dira. -->
         <Grid x:Name="XehetasunSarea" Grid.Row="3"
               ColumnDefinitions="0.85*,1.5*" RowDefinitions="Auto,Auto"
-              ColumnSpacing="10" RowSpacing="10">
+              ColumnSpacing="10" RowSpacing="10" IsVisible="False">
             <Border x:Name="IbilgailuFitxa" Grid.Row="0" Grid.Column="0"
                     Padding="14" BackgroundColor="White"
                     Stroke="#DCE4EC" StrokeShape="RoundRectangle 10">

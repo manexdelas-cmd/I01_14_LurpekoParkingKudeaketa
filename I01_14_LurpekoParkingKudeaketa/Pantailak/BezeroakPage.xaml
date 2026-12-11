@@ -53,7 +53,7 @@
 
         <!-- Bezeroaren fitxa eta bere ibilgailuak tabletetan eskuinean kokatzen dira. -->
         <Grid x:Name="XehetasunSarea" Grid.Row="1" Grid.RowSpan="2" Grid.Column="1"
-              ColumnDefinitions="*" RowDefinitions="Auto,Auto" RowSpacing="12">
+              ColumnDefinitions="*" RowDefinitions="Auto,Auto" RowSpacing="12" IsVisible="False">
             <Border x:Name="BezeroFitxa" Grid.Row="0" Padding="16"
                     BackgroundColor="White" Stroke="#DCE4EC"
                     StrokeShape="RoundRectangle 12">

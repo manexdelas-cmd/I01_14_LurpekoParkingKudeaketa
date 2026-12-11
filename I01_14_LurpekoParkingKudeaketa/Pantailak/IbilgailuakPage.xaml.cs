@@ -122,6 +122,9 @@ public partial class IbilgailuakPage : ContentPage
     {
         Kudeatzailea.HautatutakoIbilgailua = ibilgailua;
 
+        // Ibilgailua hautatuta badago, fitxa eta historikoa erakutsi.
+        XehetasunSarea.IsVisible = ibilgailua is not null;
+
         if (ibilgailua is null)
         {
             IbilgailuXehetasunak.Text = AppResources.SelectVehicle;

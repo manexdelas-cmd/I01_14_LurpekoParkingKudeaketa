@@ -71,6 +71,9 @@ public partial class BezeroakPage : ContentPage
     {
         var bezeroa = e.CurrentSelection.FirstOrDefault() as Bezeroa;
 
+        // Bezeroa hautatuta badago, fitxa eta ibilgailuak erakutsi.
+        XehetasunSarea.IsVisible = bezeroa is not null;
+
         if (bezeroa is null)
         {
             BezeroXehetasunak.Text = "Hautatu bezero bat.";
